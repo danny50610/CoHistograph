@@ -19,7 +19,7 @@ class OAuthAuthorizePageTest extends TestCase
             'redirect_uris' => [
                 'http://localhost:8787/callback',
             ],
-        ])->assertOk();
+        ])->assertCreated();
 
         $codeChallenge = rtrim(strtr(base64_encode(hash('sha256', 'test-verifier', true)), '+/', '-_'), '=');
 
