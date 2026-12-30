@@ -29,7 +29,7 @@ class OAuthRegisterTest extends TestCase
             ],
         ]);
 
-        $response->assertOk()
+        $response->assertCreated()
             ->assertJsonPath('token_endpoint_auth_method', 'none')
             ->assertJsonPath('scope', 'mcp:use')
             ->assertJsonPath('redirect_uris.0', 'cursor://anysphere.cursor-mcp/oauth/callback');
@@ -57,7 +57,7 @@ class OAuthRegisterTest extends TestCase
             ],
         ]);
 
-        $response->assertOk()
+        $response->assertCreated()
             ->assertJsonPath('redirect_uris.0', 'cursor://anysphere.cursor-mcp/oauth/callback');
     }
 
@@ -70,7 +70,7 @@ class OAuthRegisterTest extends TestCase
             ],
         ]);
 
-        $response->assertOk()
+        $response->assertCreated()
             ->assertJsonPath('redirect_uris.0', 'http://localhost:8787/callback');
     }
 
